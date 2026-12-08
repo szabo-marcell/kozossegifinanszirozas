@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mérföldkő – Profilom</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="kartya">
+      <h2>Adataim</h2>
+      <dl class="adatok">
+        <dt>Felhasználónév</dt><dd id="pNev"></dd>
+        <dt>Jelszó</dt>
+        <dd>
+          <span id="pJelszo">••••••••</span>
+          <button class="kicsi masodlagos" id="jelszoGomb">Mutat</button>
+        </dd>
+        <dt>Szerep</dt><dd>Kampánykészítő</dd>
+        <dt>MetaMask-fiók</dt><dd id="pFiok"></dd>
+      </dl>
+      <p class="halvany">
+        A felhasználónév és a jelszó csak demó (localStorage). A kampányok a MetaMask-fiókhoz
+        tartoznak: aki a szerződésben alkotóként szerepel, az kezelheti őket.
+      </p>
+    </section>
+
+    <section class="kartya">
+      <h2>Kampányaim állapota</h2>
+      <div id="nincsTarca" class="figyelmeztetes rejtett">
+        Csatlakoztasd a MetaMaskot, hogy lásd a kampányaidat.
+      </div>
+      <div class="tabla-gorgeto">
+        <table>
+          <thead>
+            <tr>
+              <th>Kampány</th>
+              <th>Állapot</th>
+              <th>Gyűjtve / cél</th>
+              <th>Mérföldkő</th>
+              <th>Adakozók</th>
+              <th>Szavazatok (aktuális kör)</th>
+              <th>Visszautalási kérelem</th>
+              <th>Felvehető</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tabla"></tbody>
+        </table>
+      </div>
+      <p id="ures" class="halvany rejtett">Még nincs kampányod.</p>
+    </section>
+
+    <section class="kartya rejtett" id="adminPanel">
+      <h2>Szerepkörök kezelése (admin)</h2>
+      <p class="halvany">
+        A szerepkört a CampaignFactory szerződés tárolja (OpenZeppelin AccessControl). Kampányt csak
+        <strong>KAMPANYKESZITO</strong> szerepű fiók hozhat létre és indíthat el; minden más fiók adakozó.
+      </p>
+      <form id="szerepForm" class="gombok">
+        <input id="szerepCim" placeholder="0x… fiókcím" style="flex:1;min-width:320px" required>
+        <button type="submit" data-muvelet="ad">Kampánykészítő szerep megadása</button>
+        <button type="submit" data-muvelet="elvesz" class="veszely">Szerep elvétele</button>
+      </form>
+      <h3>Jelenlegi kampánykészítők</h3>
+      <ul id="keszitoLista"></ul>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/profil.js"></script>
+</body>
+</html>

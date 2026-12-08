@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mérföldkő – Kampányok</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="sor" style="margin-bottom:16px">
+      <h1>Jelenlegi kampányok</h1>
+      <label style="margin:0">Szűrés
+        <select id="szuro">
+          <option value="">Mind</option>
+          <option>Gyűjtés</option>
+          <option>Lezárásra vár</option>
+          <option>Aktív</option>
+          <option>Szavazás folyik</option>
+          <option>Sikertelen</option>
+          <option>Befejezett</option>
+        </select>
+      </label>
+    </div>
+    <div id="racs" class="racs"></div>
+    <p id="ures" class="halvany rejtett">Nincs a szűrésnek megfelelő elindított kampány.</p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/lista.js"></script>
+</body>
+</html>

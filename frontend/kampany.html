@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mérföldkő – Kampány</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div id="nincsKampany" class="kartya hibadoboz rejtett"></div>
+
+    <div id="tartalom" class="ket-oszlop rejtett">
+      <div>
+        <section class="kartya">
+          <div class="sor">
+            <h1 id="cim">Kampány</h1>
+            <span id="statusz"></span>
+          </div>
+          <div id="haladasHely"></div>
+          <dl class="adatok" id="adatok"></dl>
+        </section>
+
+        <section class="kartya rejtett" id="lezarasok">
+          <h2>Lezárás</h2>
+          <p class="halvany">Ezeket bárki meghívhatja, ha lejárt a megfelelő határidő.</p>
+          <div class="gombok">
+            <button id="gyujtesLezarasGomb" class="rejtett">Gyűjtés lezárása</button>
+            <button id="szavazasLezarasGomb" class="rejtett">Szavazás lezárása</button>
+            <button id="elhagyottGomb" class="veszely rejtett">Kampány bukásának kimondása (az alkotó nem teljesített)</button>
+          </div>
+        </section>
+
+        <section class="kartya rejtett" id="adakozoPanel">
+          <h2>Adakozás és szavazás</h2>
+          <p id="alkotoMegjegyzes" class="figyelmeztetes rejtett">
+            A kiválasztott MetaMask-fiók ennek a kampánynak az alkotója: a saját kampányát nem
+            támogathatja és nem szavazhat rá. Válts másik fiókra a MetaMaskban.
+          </p>
+          <dl class="adatok" id="sajatAdatok"></dl>
+
+          <div class="doboz rejtett" id="tamogatasDoboz">
+            <h3>Adakozás</h3>
+            <label>Összeg (ETH)
+              <input id="tamogatasOsszeg" type="number" step="any" min="0" placeholder="pl. 0.5">
+            </label>
+            <p class="halvany" id="tokenElonezet">1 ETH = 1 MTT támogatói token (sikeres gyűjtés után igényelhető).</p>
+            <button id="tamogatasGomb">Adakozás</button>
+          </div>
+
+          <div class="doboz rejtett" id="kerelemKuldesDoboz">
+            <h3>Visszautalás kérése</h3>
+            <p class="halvany">A gyűjtés alatt kérheted, hogy az alkotó utalja vissza a befizetésed.</p>
+            <button id="kerelemGomb" class="masodlagos">Visszautalás kérése</button>
+            <p id="kerelemAllapot" class="halvany rejtett"></p>
+          </div>
+
+          <div class="doboz rejtett" id="tokenDoboz">
+            <h3>Támogatói token</h3>
+            <p class="halvany" id="tokenSzoveg"></p>
+            <button id="tokenGomb">Token igénylése</button>
+          </div>
+
+          <div class="doboz rejtett" id="szavazasDoboz">
+            <h3>Szavazás a mérföldkőről</h3>
+            <p class="halvany" id="szavazasInfo"></p>
+            <div class="gombok">
+              <button id="igenGomb" class="siker">👍 Igen, teljesült</button>
+              <button id="nemGomb" class="veszely">👎 Nem teljesült</button>
+            </div>
+          </div>
+
+          <div class="doboz rejtett" id="visszaigenylesDoboz">
+            <h3>Visszaigénylés</h3>
+            <p id="visszaigenylesSzoveg"></p>
+            <button id="visszaigenylesGomb">Pénz visszaigénylése</button>
+          </div>
+        </section>
+
+        <section class="kartya rejtett" id="alkotoPanel">
+          <h2>Alkotói műveletek</h2>
+          <p id="nemSajat" class="figyelmeztetes rejtett">
+            A kiválasztott MetaMask-fiók nem ennek a kampánynak az alkotója, ezért a műveletek
+            nem érhetők el. Válts az alkotó fiókjára a MetaMaskban.
+          </p>
+
+          <div id="alkotoMuveletek">
+            <div class="doboz">
+              <h3>Visszautalási kérelmek</h3>
+              <p class="halvany">Csak az kaphatja vissza a pénzét, aki kérte, és csak a gyűjtés lezárása előtt.</p>
+              <div class="tabla-gorgeto">
+                <table>
+                  <thead><tr><th>Adakozó</th><th>Összeg</th><th></th></tr></thead>
+                  <tbody id="kerelmekTabla"></tbody>
+                </table>
+              </div>
+              <p id="nincsKerelem" class="halvany">Nincs nyitott kérelem.</p>
+            </div>
+
+            <div class="doboz rejtett" id="bizonyitekDoboz">
+              <h3>Bizonyíték beküldése (<span id="bizonyitekMerfoldko"></span>. mérföldkő)</h3>
+              <p class="halvany" id="bizonyitekHatarido"></p>
+              <label>IPFS-link vagy CID
+                <input id="cidMezo" placeholder="pl. bafybeigdyr… vagy https://…">
+              </label>
+              <label>Fájl (nem kötelező; ha megadod, a fájl tartalmának hash-e kerül a láncra)
+                <input id="fajlMezo" type="file">
+              </label>
+              <p class="halvany">Hash: <span class="hash" id="hashElonezet">–</span></p>
+              <button id="bizonyitekGomb">Beküldés és szavazás indítása</button>
+            </div>
+
+            <div class="doboz">
+              <h3>Felvehető részletek</h3>
+              <p id="kifizetesSzoveg"></p>
+              <button id="kifizetesGomb">Felvétel</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="kartya">
+          <h2>Mérföldkövek</h2>
+          <ol class="idovonal" id="idovonal"></ol>
+        </section>
+
+        <section class="kartya">
+          <h2>Adakozók</h2>
+          <div class="tabla-gorgeto">
+            <table>
+              <thead><tr><th>Adakozó</th><th>Összesen adakozott</th><th>Megjegyzés</th></tr></thead>
+              <tbody id="adakozokTabla"></tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:18px">Szavazatok (aktuális kör)</h2>
+          <div class="tabla-gorgeto">
+            <table>
+              <thead><tr><th>Szavazó</th><th>Szavazat</th><th>Súly (MTT)</th></tr></thead>
+              <tbody id="szavazokTabla"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <aside class="kartya">
+        <h2>Előzmények</h2>
+        <ul class="elozmeny" id="elozmenyek"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/kampany.js"></script>
+</body>
+</html>

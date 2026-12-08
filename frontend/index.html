@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mérföldkő – Belépés</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="kartya belepes">
+      <h1>Mérföldkő</h1>
+      <p class="halvany">Közösségi finanszírozás szakaszos pénzfelszabadítással</p>
+
+      <form id="belepesForm">
+        <label>Felhasználónév
+          <input id="nev" autocomplete="username" required>
+        </label>
+        <label>Jelszó
+          <input id="jelszo" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="hiba" class="hibadoboz rejtett">Hibás felhasználónév vagy jelszó.</p>
+        <button type="submit">Belépés</button>
+      </form>
+
+      <div class="doboz">
+        <p class="halvany">
+          Demó fiókok (a böngésző localStorage-ában):<br>
+          kampanykeszito / kampanykeszito – kampányok létrehozása és kezelése<br>
+          adakozo / adakozo – adakozás, szavazás, visszaigénylés
+        </p>
+        <p class="halvany">
+          A tranzakciókat mindig a MetaMaskban kiválasztott fiók írja alá, a szerepet itt
+          bármikor válthatod.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    demoFiokok();
+    $("belepesForm").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const fiok = belepes($("nev").value.trim(), $("jelszo").value);
+      if (!fiok) {
+        lathato("hiba", true);
+        return;
+      }
+      location.href = fiok.kezdolap;
+    });
+  </script>
+</body>
+</html>

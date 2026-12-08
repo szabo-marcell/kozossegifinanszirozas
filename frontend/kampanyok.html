@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mérföldkő – Kampányaim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="kartya">
+      <h2>Új kampány</h2>
+      <form id="ujForm">
+        <label>Célösszeg (ETH)
+          <input id="cel" type="number" step="any" min="0" placeholder="pl. 2.5" required>
+        </label>
+        <label>Gyűjtési idő (nap, 1–255)
+          <input id="napok" type="number" min="1" max="255" step="1" value="7" required>
+        </label>
+        <fieldset>
+          <legend>Mérföldkövek (az összegyűjtött pénz hány %-a jár rájuk)</legend>
+          <div id="merfoldkoSorok"></div>
+          <div class="gombok">
+            <button type="button" class="kicsi masodlagos" id="ujMerfoldko">+ Mérföldkő</button>
+            <span id="szazalekOsszeg"></span>
+          </div>
+        </fieldset>
+        <button type="submit" id="hozzaadGomb">Hozzáadás a listához</button>
+      </form>
+    </section>
+
+    <section class="kartya">
+      <h2>Kampányaim</h2>
+      <div id="nincsTarca" class="figyelmeztetes rejtett">
+        Csatlakoztasd a MetaMaskot (jobb felül), hogy lásd a saját kampányaidat.
+      </div>
+      <ol id="lista" class="kampanylista"></ol>
+      <p id="ures" class="halvany rejtett">Még nincs kampányod. Adj hozzá egyet fent!</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/kampanyok.js"></script>
+</body>
+</html>
